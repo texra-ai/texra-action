@@ -31,12 +31,13 @@ passed with `context-files` (newline-separated), each forwarded as `--context`.
 
 | Value       | Behavior                                                    |
 | ----------- | ----------------------------------------------------------- |
-| `` (empty)  | Installs the latest published `@texra-ai/cli`.              |
+| `` (empty)  | Installs `@texra-ai/cli` 0.40.10.                           |
 | `latest`    | Same as empty.                                              |
 | `0.40.3`    | Installs that exact published version (recommended to pin). |
 | `workspace` | Builds the CLI from the checked-out monorepo (dogfooding).  |
 
-The action supports `@texra-ai/cli` 0.40.3 and newer. Because it installs the
+The action supports `@texra-ai/cli` 0.40.3 and later 0.40 releases; the 1.0 CLI has no
+`texra agents run`. Because it installs the
 CLI from npm, pinning `texra-version` to a known-good compatible release keeps
 your workflow reproducible. `workspace` only works when the checked-out
 repository is the TeXRA monorepo.

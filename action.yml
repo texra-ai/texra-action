@@ -42,9 +42,9 @@ inputs:
 
   # --- CLI control ---
   texra-version:
-    description: "Version of @texra-ai/cli to install. Empty or 'latest' installs the latest published version; 'workspace' builds the local checkout."
+    description: "Version of @texra-ai/cli to install: a 0.40 release, or 'workspace' to build the local checkout. The 1.0 CLI needs texra-action v2."
     required: false
-    default: ""
+    default: "0.40.10"
   approval-policy:
     description: "Approval policy for tool actions. 'yolo' (default) auto-approves every action, enabling the bash tool and unrestricted tool calls; 'never' keeps the run read-only."
     required: false
@@ -203,11 +203,11 @@ runs:
           node packages/cli/dist/bin/texra.js version
           exit 0
         fi
-        package='@texra-ai/cli'
-        if [ -n "$TEXRA_VERSION" ] && [ "$TEXRA_VERSION" != "latest" ]; then
-          package="${package}@${TEXRA_VERSION}"
+        # npm `latest` is a 1.0 build, which has no `texra agents run`.
+        if [ -z "$TEXRA_VERSION" ] || [ "$TEXRA_VERSION" = "latest" ]; then
+          TEXRA_VERSION='0.40.10'
         fi
-        npm install -g "$package"
+        npm install -g "@texra-ai/cli@${TEXRA_VERSION}"
         texra version
 
     - name: Resolve prompt

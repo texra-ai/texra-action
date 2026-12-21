@@ -49,7 +49,7 @@ export const PROVIDERS: ProviderSpec[] = [
     id: "xai",
     envVar: "XAI_API_KEY",
     inputKey: "xai-api-key",
-    reviewDefaultModel: "grok4",
+    reviewDefaultModel: "grok46",
   },
   {
     id: "moonshot",

@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.1.5
+
+### Fixed
+
+- With `texra-version` unset, the action installs `@texra-ai/cli` 0.40.10. It
+  used to install npm `latest`, now a 1.0 build without the `texra agents run`
+  command v1 calls, so every such workflow failed.
+- The default xAI review model is `grok46`; `grok4` is retired.
+
 ## v1.1.0
 
 ### Changed
