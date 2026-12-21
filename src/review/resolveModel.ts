@@ -17,7 +17,7 @@ export interface ResolvedReviewModel {
 export interface ResolveReviewModelInput {
   configuredModel?: string;
   providerKeys?: Record<string, string | undefined>;
-  /** Per-provider default short-id overrides (from `model-defaults`). */
+  /** Per-provider default model overrides (from `model-defaults`). */
   defaultModels?: Record<string, string | undefined>;
 }
 

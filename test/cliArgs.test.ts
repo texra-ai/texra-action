@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { buildAgentArgs, parseCliArgs } from "../src/lib/cliArgs";
+import { buildRunArgs, parseCliArgs } from "../src/lib/cliArgs";
 
 describe("parseCliArgs", () => {
   it("returns an empty array for blank input", () => {
@@ -39,42 +39,33 @@ describe("parseCliArgs", () => {
   });
 });
 
-describe("buildAgentArgs", () => {
+describe("buildRunArgs", () => {
   it("builds the action's CLI argument list", () => {
-    const args = buildAgentArgs(
-      {
-        agent: "review",
-        approvalPolicy: "yolo",
-        outputFormat: "json",
-      },
+    const args = buildRunArgs(
       ".texra/prompt.md",
       "/workspace",
-      "opus48T",
+      "json",
+      "anthropic/claude-opus-5-5",
       ["pr.diff", "threads.json"],
       ["--no-color"],
     );
 
     expect(args).toEqual([
-      "agents",
       "run",
-      "review",
       "--instruction-file",
       ".texra/prompt.md",
       "--cwd",
       "/workspace",
-      "--approval-policy",
-      "yolo",
       "--output-format",
       "json",
       "--print",
       "--model",
-      "opus48T",
+      "anthropic/claude-opus-5-5",
       "--context",
       "pr.diff",
       "--context",
       "threads.json",
       "--no-color",
     ]);
-    expect(args).not.toContain("--api-mode");
   });
 });

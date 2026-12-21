@@ -28,7 +28,6 @@ export interface PostReviewOptions {
   threadsJsonPath: string;
   /** Whether a dedicated token allows thread reply / resolve mutations. */
   resolveThreads: boolean;
-  agent?: string;
   model?: string;
   logger: Logger;
 }
@@ -52,7 +51,6 @@ export async function postTexraReview(
     commentableLinesJsonPath,
     threadsJsonPath,
     resolveThreads,
-    agent,
     model,
     logger,
   } = options;
@@ -89,7 +87,7 @@ export async function postTexraReview(
     )}`;
   }
 
-  const footer = reviewAttributionFooter({ agent, model });
+  const footer = reviewAttributionFooter(model);
 
   async function createReview(
     reviewComments: FormattedComment[],

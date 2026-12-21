@@ -19,11 +19,11 @@ describe("promptContextText", () => {
       headSha: "h",
       triggerEvent: "opened",
       reviewMode: "external",
-      reviewModel: "opus48T",
+      reviewModel: "anthropic/claude-opus-5-5",
     });
     expect(text).toContain("PR number: 42");
     expect(text).toContain('Pull request title JSON (untrusted): "Title"');
-    expect(text).toContain("TeXRA review model: opus48T");
+    expect(text).toContain("TeXRA review model: anthropic/claude-opus-5-5");
     expect(text.endsWith("\n")).toBe(true);
   });
 });

@@ -10,7 +10,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
-    "test": "bun test"
+    "test": "bun test",
+    "check:cli": "bun scripts/check-cli.ts"
   },
   "dependencies": {
     "@actions/core": "^3.0.1",

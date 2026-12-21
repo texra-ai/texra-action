@@ -26,15 +26,14 @@ together in `review/action.yml`:
 `run-agent` shells out to the CLI:
 
 ```
-texra agents run <agent> --instruction-file <prompt> --cwd <workspace> \
-  --approval-policy <approval-policy> --output-format json --print \
+texra run --instruction-file <prompt> --cwd <workspace> \
+  --output-format json --print --model <provider/id> \
   --context <pr.diff> --context <commentable-lines.md> --context <threads.json>
 ```
 
 - The agent is a tool-use agent. It reads the diff, the commentable anchors, and
   any prior threads, then inspects the repository files.
-- `--approval-policy` sets the capability ceiling. See
-  [approval policy](#approval-policy-and-capabilities).
+- The run approves every tool call. See [capabilities](#capabilities).
 - Provider keys are injected into the CLI subprocess environment as
   `<PROVIDER>_API_KEY` (`src/lib/providers.ts`); they are never written to disk
   or passed on the command line.
@@ -56,7 +55,7 @@ object** to stdout (progress and logs go to stderr and are forwarded to the run
 log). `normalize-review`:
 
 1. `JSON.parse`s the whole stdout and reads the agent's final message
-   (`result.lastResponse`).
+   (`output.response`).
 2. Extracts the embedded review JSON with a tolerant ladder
    (`parseModelJson`: whole string → fenced ` ```json ` block → outermost
    `{ … }`), so a model that wraps its JSON in prose still parses.
@@ -85,18 +84,13 @@ Because the marker identifies prior TeXRA threads, the action is
 **idempotent**: each push refreshes one review in place instead of stacking new
 ones.
 
-## Approval policy and capabilities
+## Capabilities
 
-The `approval-policy` input controls what the agent may do. It defaults to
-`yolo`:
+A TeXRA 1.0 run approves every tool action: the agent has the bash tool and
+unrestricted tool calls. There is no read-only mode, so `approval-policy: never`
+fails the run.
 
-- **`yolo`** (default): every tool action is auto-approved, enabling the bash
-  tool and unrestricted tool calls. The agent can run shell commands in the
-  runner.
-- **`never`**: read-only. Read, search, and glob tools are available; the bash
-  tool and any write or edit tool are denied.
-
-Under `yolo` the agent runs untrusted-PR-influenced code with shell access in
+The agent runs untrusted-PR-influenced code with shell access in
 the runner. See [security.md](./security.md) for the trust model and the
 mitigations: fork PRs no-op without a provider secret, the prompt comes from the
 trusted base branch, and the agent holds no GitHub token.

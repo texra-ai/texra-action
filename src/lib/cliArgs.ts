@@ -1,31 +1,21 @@
 import parseArgsStringToArgv from "string-argv";
 
-interface AgentArgInputs {
-  agent: string;
-  approvalPolicy: string;
-  outputFormat: string;
-}
-
-export function buildAgentArgs(
-  inputs: AgentArgInputs,
+export function buildRunArgs(
   promptRelative: string,
   workingDirectory: string,
+  outputFormat: string,
   model: string,
   contextFiles: string[],
   extraArgs: string[],
 ): string[] {
   const args = [
-    "agents",
     "run",
-    inputs.agent,
     "--instruction-file",
     promptRelative,
     "--cwd",
     workingDirectory,
-    "--approval-policy",
-    inputs.approvalPolicy,
     "--output-format",
-    inputs.outputFormat,
+    outputFormat,
     "--print",
   ];
   if (model) args.push("--model", model);

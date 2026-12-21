@@ -103,10 +103,10 @@ describe("fallbackItems / footer", () => {
   });
 
   it("builds an attribution footer", () => {
-    expect(
-      reviewAttributionFooter({ agent: "review", model: "opus48T" }),
-    ).toContain("agent `review` with model `opus48T`");
-    expect(reviewAttributionFooter({})).toBe("");
+    expect(reviewAttributionFooter("deepseek/deepseek-flash")).toContain(
+      "with `deepseek/deepseek-flash`",
+    );
+    expect(reviewAttributionFooter()).toBe("");
   });
 });
 

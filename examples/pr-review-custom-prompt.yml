@@ -28,7 +28,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: texra-ai/texra-action/review@v1
+      - uses: texra-ai/texra-action/review@v2
         with:
           # Your own prompt, kept in the repository.
           prompt-file: .github/prompts/texra-code-review-prompt.md
@@ -39,5 +39,4 @@ jobs:
           deepseek-api-key: ${{ secrets.DEEPSEEK_API_KEY }}
           openai-api-key: ${{ secrets.OPENAI_API_KEY }}
           google-api-key: ${{ secrets.GOOGLE_API_KEY }}
-          openrouter-api-key: ${{ secrets.OPENROUTER_API_KEY }}
           xai-api-key: ${{ secrets.XAI_API_KEY }}

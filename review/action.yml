@@ -10,26 +10,22 @@ inputs:
     description: "Review prompt file. Empty uses the action's neutral default prompt."
     required: false
     default: ""
-  agent:
-    description: "Tool-use agent to run."
-    required: false
-    default: "review"
   model:
     description: "TeXRA model id. Empty resolves a default from the configured provider keys."
     required: false
     default: ""
   model-defaults:
-    description: "JSON map of provider id to default model short-id, overriding the built-in review defaults."
+    description: "JSON map of provider id to default model (`provider/id`), overriding the built-in review defaults."
     required: false
     default: ""
   texra-version:
-    description: "Version of @texra-ai/cli to install: a 0.40 release, or 'workspace' to build the local checkout. The 1.0 CLI needs texra-action v2."
+    description: "Version of @texra-ai/cli to install. Empty installs the version this action release was tested with (CLI_VERSION); 'workspace' builds the local checkout."
     required: false
-    default: "0.40.10"
+    default: ""
   approval-policy:
-    description: "Approval policy for tool actions. 'yolo' (default) auto-approves every action, giving the agent the bash tool and unrestricted tool calls; 'never' keeps the run read-only (denies bash)."
+    description: "Empty or 'yolo'. TeXRA 1.0 runs approve every tool call; any other value fails the run."
     required: false
-    default: "yolo"
+    default: ""
   review-marker:
     description: "HTML-comment marker used to identify TeXRA review threads."
     required: false
@@ -76,10 +72,6 @@ inputs:
     default: ""
   google-api-key:
     description: "Google API key."
-    required: false
-    default: ""
-  openrouter-api-key:
-    description: "OpenRouter API key."
     required: false
     default: ""
   xai-api-key:
@@ -176,11 +168,8 @@ runs:
           node packages/cli/dist/bin/texra.js version
           exit 0
         fi
-        # npm `latest` is a 1.0 build, which has no `texra agents run`.
-        if [ -z "$TEXRA_VERSION" ] || [ "$TEXRA_VERSION" = "latest" ]; then
-          TEXRA_VERSION='0.40.10'
-        fi
-        npm install -g "@texra-ai/cli@${TEXRA_VERSION}"
+        version="${TEXRA_VERSION:-$(cat "${GITHUB_ACTION_PATH}/../CLI_VERSION")}"
+        npm install -g "@texra-ai/cli@${version}"
         texra version
 
     - name: Resolve review model

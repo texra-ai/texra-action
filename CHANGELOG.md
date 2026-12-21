@@ -1,5 +1,29 @@
 # Changelog
 
+## v2.0.0
+
+Runs the TeXRA 1.0 CLI.
+
+### Breaking
+
+- The action runs `texra run`. The `agent` input is gone: 1.0 has one assistant,
+  and the prompt says what to do.
+- Models are named `provider/id` (`anthropic/claude-opus-5-5`), in `model` and in
+  `model-defaults`. The 0.40 short names (`opus48T`, `gpt55`) are not accepted.
+- `openrouter-api-key` is gone; 1.0 does not route through OpenRouter.
+- `approval-policy: never` fails the run. 1.0 approves every tool call of a
+  headless run, so there is no read-only mode to select.
+- `result-json` is the 1.0 result: the final message is `output.response`.
+
+To stay on 0.40, keep `@v1`.
+
+### Changed
+
+- An empty `texra-version` installs the version in `CLI_VERSION`, which this
+  release was tested with, not the newest one on npm.
+- The default review model of each provider is a current one. CI runs the pinned
+  CLI with the action's arguments and every default model.
+
 ## v1.1.5
 
 ### Fixed

@@ -39,7 +39,6 @@ export async function run(): Promise<void> {
       process.env.TEXRA_THREADS_JSON ||
       ".texra-action/previous-texra-review-threads.json",
     resolveThreads: inputs.resolveThreads,
-    agent: inputs.agent || undefined,
     // The resolved model is passed from the resolve-model step output.
     model: process.env.TEXRA_REVIEW_MODEL || undefined,
     logger: core,
