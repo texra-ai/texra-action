@@ -136,15 +136,8 @@ export function fallbackItems(
     .join("\n");
 }
 
-export function reviewAttributionFooter(opts: {
-  agent?: string;
-  model?: string;
-}): string {
-  const parts: string[] = [];
-  if (opts.agent) parts.push(`agent \`${opts.agent}\``);
-  if (opts.model) parts.push(`model \`${opts.model}\``);
-  if (parts.length === 0) return "";
-  return `\n\n---\n\nReviewed by TeXRA ${parts.join(" with ")}.`;
+export function reviewAttributionFooter(model?: string): string {
+  return model ? `\n\n---\n\nReviewed by TeXRA with \`${model}\`.` : "";
 }
 
 export interface ThreadState {

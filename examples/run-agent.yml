@@ -1,4 +1,4 @@
-# Generic core action: run any TeXRA tool-use agent and consume its output.
+# Generic core action: run any instruction and consume its output.
 # Demonstrates capturing the final message and the extracted structured-output.
 name: TeXRA Agent
 
@@ -19,9 +19,8 @@ jobs:
       - uses: actions/checkout@v6
 
       - id: texra
-        uses: texra-ai/texra-action@v1
+        uses: texra-ai/texra-action@v2
         with:
-          agent: review
           prompt: ${{ inputs.task }}
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
           # Pass extra CLI flags (JSON array or shell string):

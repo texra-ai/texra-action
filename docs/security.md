@@ -2,25 +2,19 @@
 
 ## Capability model
 
-By default the action runs the agent with `--approval-policy yolo`. Under
-`yolo` every tool action is auto-approved: the agent has the bash
-tool and unrestricted tool calls, and runs shell commands in the runner with the
+A TeXRA 1.0 run approves every tool action: the agent has the bash tool and
+unrestricted tool calls, and runs shell commands in the runner with the
 same privileges as any other step in the job. The agent never holds a GitHub
 token; it emits a JSON review that the action posts. Within the runner, though,
 it is unrestricted.
 
-Because `yolo` executes untrusted-PR-influenced code, the fork no-op below
+Because the run executes untrusted-PR-influenced code, the fork no-op below
 matters: on `pull_request` from a fork GitHub exposes no repository secret, so
 the run no-ops before the agent starts (no provider key, no model call).
 Unrestricted runs therefore only happen when a provider key is available, on
 same-repo PRs or contexts you opt into. If you wire this action onto a trigger
-that exposes secrets to untrusted actors, either enable the authorization gate
-(below) or run read-only:
-
-```yaml
-with:
-  approval-policy: never # read/search tools only; bash and write/edit denied
-```
+that exposes secrets to untrusted actors, enable the authorization gate
+(below). There is no read-only mode; `approval-policy: never` fails the run.
 
 ## Untrusted input
 
@@ -77,6 +71,6 @@ refuses bots unless they are allow-listed.
 ## Supply chain
 
 Third-party actions used internally (`actions/setup-node`, `oven-sh/setup-bun`)
-are pinned by commit SHA. Pin `texra-version` to a known-good release so a new
-CLI publish cannot change behavior unexpectedly, and pin
+are pinned by commit SHA. Each action release installs the CLI version it was
+tested with (`CLI_VERSION`), so a new CLI publish cannot change behavior. Pin
 `texra-ai/texra-action@<sha>` if you require byte-for-byte reproducibility.

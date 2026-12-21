@@ -19,9 +19,8 @@ jobs:
       - uses: actions/checkout@v6
 
       - id: texra
-        uses: texra-ai/texra-action@v1
+        uses: texra-ai/texra-action@v2
         with:
-          agent: review
           prompt: ${{ github.event.comment.body }}
           # Only run for users with repo write access.
           require-write-access: "true"

@@ -27,12 +27,11 @@ jobs:
           persist-credentials: false
 
       - name: Run TeXRA review
-        uses: texra-ai/texra-action/review@v1
+        uses: texra-ai/texra-action/review@v2
         with:
           # Provide one or more provider keys; the model is auto-selected.
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
           # openai-api-key: ${{ secrets.OPENAI_API_KEY }}
           # deepseek-api-key: ${{ secrets.DEEPSEEK_API_KEY }}
-          # Optional: pin the model and CLI version.
-          # model: opus48T
-          # texra-version: 0.40.3 # Minimum supported CLI version.
+          # Optional: choose the model.
+          # model: anthropic/claude-opus-5-5

@@ -7,8 +7,11 @@ import {
 describe("resolveReviewModel", () => {
   it("uses an explicitly configured model", () => {
     expect(
-      resolveReviewModel({ configuredModel: "opus48T", providerKeys: {} }),
-    ).toEqual({ model: "opus48T", source: "configured" });
+      resolveReviewModel({
+        configuredModel: "anthropic/claude-opus-5-5",
+        providerKeys: {},
+      }),
+    ).toEqual({ model: "anthropic/claude-opus-5-5", source: "configured" });
   });
 
   it("picks the first provider with a key, in precedence order", () => {
@@ -16,7 +19,7 @@ describe("resolveReviewModel", () => {
       resolveReviewModel({
         providerKeys: { anthropic: "sk-ant", openai: "sk-oai" },
       }),
-    ).toEqual({ model: "opus48T", source: "anthropic" });
+    ).toEqual({ model: "anthropic/claude-opus-5-5", source: "anthropic" });
   });
 
   it("prefers deepseek when several keys are present", () => {
@@ -24,32 +27,32 @@ describe("resolveReviewModel", () => {
       resolveReviewModel({
         providerKeys: { deepseek: "k", anthropic: "k" },
       }),
-    ).toEqual({ model: "deepseekproT", source: "deepseek" });
+    ).toEqual({ model: "deepseek/deepseek-flash", source: "deepseek" });
   });
 
   it("honors default-model overrides", () => {
     expect(
       resolveReviewModel({
         providerKeys: { xai: "k" },
-        defaultModels: { xai: "grok4fast" },
+        defaultModels: { xai: "xai/grok-4.7@low" },
       }),
-    ).toEqual({ model: "grok4fast", source: "xai" });
+    ).toEqual({ model: "xai/grok-4.7@low", source: "xai" });
   });
 
   it("falls back to the deepseek default with no keys", () => {
     expect(resolveReviewModel({})).toEqual({
-      model: "deepseekproT",
+      model: "deepseek/deepseek-flash",
       source: "default",
     });
   });
 
   it("resolves a default for the newer providers", () => {
     expect(resolveReviewModel({ providerKeys: { moonshot: "k" } })).toEqual({
-      model: "kimi26T",
+      model: "moonshot/kimi-k3.1-pro",
       source: "moonshot",
     });
     expect(resolveReviewModel({ providerKeys: { glm: "k" } })).toEqual({
-      model: "glm51",
+      model: "glm/glm-5.4",
       source: "glm",
     });
   });
@@ -60,10 +63,10 @@ describe("resolveReviewModelFromConfig", () => {
     expect(
       resolveReviewModelFromConfig({
         model: "",
-        modelDefaults: '{"openai":"gpt55mini"}',
+        modelDefaults: '{"openai":"openai/gpt-6-luna"}',
         providerKeys: { openai: "k" },
       }),
-    ).toEqual({ model: "gpt55mini", source: "openai" });
+    ).toEqual({ model: "openai/gpt-6-luna", source: "openai" });
   });
 
   it("ignores malformed default overrides", () => {
@@ -73,6 +76,6 @@ describe("resolveReviewModelFromConfig", () => {
         modelDefaults: "not json",
         providerKeys: { anthropic: "k" },
       }),
-    ).toEqual({ model: "opus48T", source: "anthropic" });
+    ).toEqual({ model: "anthropic/claude-opus-5-5", source: "anthropic" });
   });
 });

@@ -2,14 +2,14 @@ import * as core from "@actions/core";
 import { spawnSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { buildAgentArgs, parseCliArgs } from "../lib/cliArgs";
+import { buildRunArgs, parseCliArgs } from "../lib/cliArgs";
 import { readInputs } from "../lib/inputs";
 import { splitLines } from "../lib/lines";
 import { providerEnv } from "../lib/providers";
 import { runnerTemp, workspaceDir } from "../lib/runnerEnv";
 
 /**
- * Run `texra agents run <agent> ... --output-format json --print`, capturing the
+ * Run `texra run ... --output-format json --print`, capturing the
  * JSON payload to a file and forwarding the CLI's stderr and exit status. When
  * `texra-version` is `workspace`, runs the locally built CLI bundle instead.
  *
@@ -18,6 +18,15 @@ import { runnerTemp, workspaceDir } from "../lib/runnerEnv";
  */
 export async function run(): Promise<void> {
   const inputs = readInputs();
+  // `texra run` approves every tool call. Running anyway would give shell
+  // access to a workflow that asked for a read-only run.
+  const policy = inputs.approvalPolicy.trim();
+  if (policy && policy !== "yolo") {
+    core.setFailed(
+      `approval-policy: ${policy} is not supported: TeXRA 1.0 runs approve every tool call. Remove the input to accept that, or stay on texra-action v1 for a read-only run.`,
+    );
+    process.exit(1);
+  }
   const resultJson =
     (process.env.TEXRA_RESULT_JSON || "").trim() ||
     join(runnerTemp(), "texra-result.json");
@@ -30,10 +39,10 @@ export async function run(): Promise<void> {
   );
   const extraArgs = parseCliArgs(inputs.cliArgs);
 
-  const args = buildAgentArgs(
-    inputs,
+  const args = buildRunArgs(
     promptRelative,
     workingDirectory,
+    inputs.outputFormat,
     model,
     contextFiles,
     extraArgs,

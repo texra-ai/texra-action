@@ -10,7 +10,10 @@ export interface ProviderSpec {
   envVar: string;
   /** Hyphenated action input name. */
   inputKey: string;
-  /** Default review model short-id for this provider. */
+  /**
+   * Default review model, a `provider/id` reference the CLI in `CLI_VERSION`
+   * lists (`scripts/check-cli.ts` checks each one).
+   */
   reviewDefaultModel: string;
 }
 
@@ -19,61 +22,55 @@ export const PROVIDERS: ProviderSpec[] = [
     id: "deepseek",
     envVar: "DEEPSEEK_API_KEY",
     inputKey: "deepseek-api-key",
-    reviewDefaultModel: "deepseekproT",
+    reviewDefaultModel: "deepseek/deepseek-flash",
   },
   {
     id: "anthropic",
     envVar: "ANTHROPIC_API_KEY",
     inputKey: "anthropic-api-key",
-    reviewDefaultModel: "opus48T",
+    reviewDefaultModel: "anthropic/claude-opus-5-5",
   },
   {
     id: "openai",
     envVar: "OPENAI_API_KEY",
     inputKey: "openai-api-key",
-    reviewDefaultModel: "gpt55",
+    reviewDefaultModel: "openai/gpt-6.2-sol",
   },
   {
     id: "google",
     envVar: "GOOGLE_API_KEY",
     inputKey: "google-api-key",
-    reviewDefaultModel: "gemini31p",
-  },
-  {
-    id: "openRouter",
-    envVar: "OPENROUTER_API_KEY",
-    inputKey: "openrouter-api-key",
-    reviewDefaultModel: "gptoss",
+    reviewDefaultModel: "google/gemini-4-neon",
   },
   {
     id: "xai",
     envVar: "XAI_API_KEY",
     inputKey: "xai-api-key",
-    reviewDefaultModel: "grok46",
+    reviewDefaultModel: "xai/grok-4.7",
   },
   {
     id: "moonshot",
     envVar: "MOONSHOT_API_KEY",
     inputKey: "moonshot-api-key",
-    reviewDefaultModel: "kimi26T",
+    reviewDefaultModel: "moonshot/kimi-k3.1-pro",
   },
   {
     id: "dashscope",
     envVar: "DASHSCOPE_API_KEY",
     inputKey: "dashscope-api-key",
-    reviewDefaultModel: "qwenplus",
+    reviewDefaultModel: "dashscope/qwen4-max",
   },
   {
     id: "minimax",
     envVar: "MINIMAX_API_KEY",
     inputKey: "minimax-api-key",
-    reviewDefaultModel: "minimaxM27",
+    reviewDefaultModel: "minimax/MiniMax-M4",
   },
   {
     id: "glm",
     envVar: "GLM_API_KEY",
     inputKey: "glm-api-key",
-    reviewDefaultModel: "glm51",
+    reviewDefaultModel: "glm/glm-5.4",
   },
 ];
 

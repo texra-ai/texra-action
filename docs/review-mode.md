@@ -1,6 +1,6 @@
 # Review mode
 
-`texra-ai/texra-action/review@v1` turns a TeXRA agent into a pull-request
+`texra-ai/texra-action/review@v2` turns TeXRA into a pull-request
 reviewer. It runs these steps:
 
 1. **Resolve model**: pick the review model from `model` / configured keys.
@@ -11,8 +11,8 @@ reviewer. It runs these steps:
    TeXRA marker, so the agent can resolve or reply to them.
 4. **Assemble prompt**: your prompt plus a runtime-context block naming the
    diff, the anchors file, and the previous-threads file.
-5. **Run**: `texra agents run <agent> --output-format json --print`. The agent
-   runs under `approval-policy: yolo` by default; set `never` for a read-only run.
+5. **Run**: `texra run --output-format json --print`, which approves every tool
+   call.
 6. **Normalize**: extract the JSON the agent emits into the canonical payload.
 7. **Post**: create a single `COMMENT` review with inline comments and a body.
 
@@ -75,7 +75,7 @@ message is still posted, with a default body.
 Override the bundled neutral prompt with your own:
 
 ```yaml
-- uses: texra-ai/texra-action/review@v1
+- uses: texra-ai/texra-action/review@v2
   with:
     prompt-file: .github/prompts/my-review-prompt.md
 ```
